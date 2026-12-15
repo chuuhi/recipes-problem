@@ -1,6 +1,32 @@
+# input is list of tuples , tuples of strings
+# output is list of the top 2 varied chefs
+# determine the varied chefs by counting the ingredients they use 
+# need counter variable ? to store number of ingredients and compare
+# matrix again -> nested loop 
+# we know the positions have meaning - recipe name, chef name, ingredients
+# output is a list of ingredients total - append each ingredient to a new list once u determine its the most
+# dictionary to store chefs and ingredients
+
 def most_varied(recipes):
-  # Write your solution here!
-  pass
+  chefs = {}
+
+  for row in recipes:
+    chef_name = row[1]
+    ingredients = row[2]
+
+    if chef_name not in chefs:
+      chefs[chef_name] = set()
+
+    for ingredient in ingredients:
+      chefs[chef_name].add(ingredient)
+
+    chef_counts = []
+
+    for chef, ingredients in chefs.items():
+      count = len(ingredients) 
+    
+      chef_counts.append((chef, count))
+
 
 
 recipes_1 = [
